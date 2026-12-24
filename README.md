@@ -1,5 +1,8 @@
 # LingoFuse-zigAgent
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · GitHub 镜像 [GitHub @PassByYou888](https://github.com/PassByYou888/LingoFuse-zigAgent) · 问题反馈 [Issues](https://gitee.com/passbyyou888/LingoFuse-zigAgent/issues)
+
+
 Official **Zig** client for the unified **Z-AgentHub** LingoFuse JSON protocol. It connects to `ipc:z_agenthub` / `ZAgentHub` by default and exposes typed Zig APIs for sessions, chat, tools, health checks, capability manifests and raw API calls.
 
 - Language: Zig 0.17.0 (verified with 0.17.0)
@@ -193,3 +196,15 @@ LingoFuse-zigAgent/
 - Each call creates a request handle with `DataHandle.create`, writes JSON plus a trailing NUL via `lf.io.writeString`, requests a response with `callOptional`, and reads text via `lf.io.readString`.
 - `close` is idempotent: it clears network events, exits the main thread, shuts down and releases the runtime. Calls after close return `TRANSPORT_CLOSED`.
 - The probe currently targets Windows x64 and uses the system `Sleep` call for connection polling; porting to another platform requires replacing that wait helper.
+
+## 授权与法律风险自评清单
+
+> 本清单为工程自评，不构成法律意见，也不构成权利无瑕疵担保；使用或分发前请阅读根 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+- **根许可**：MIT（见根目录 `LICENSE`）；第三方组件（如有）保留其原许可。
+- **源码再分发**：保留根 `LICENSE`、版权声明、源文件头归属与第三方许可提示；修改第三方文件须保留原声明并注明修改。
+- **二进制与模型分发**：随包附带本仓库的许可与第三方声明；若 Release 附件包含第三方库/模型，按上游要求附带其许可全文与归属。
+- **商业/闭源分发**：可保留版权与许可声明后使用原创部分；如包含 GPL/LGPL/专有第三方文件，须先逐项核对其义务并替换或取得授权。
+- **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
+- **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
+- **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
