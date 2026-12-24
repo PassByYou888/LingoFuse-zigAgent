@@ -1,1 +1,5 @@
-seed
+temp/
+.zig-cache/
+zig-out/
+*.log
+docs/
