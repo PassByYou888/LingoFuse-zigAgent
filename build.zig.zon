@@ -1,0 +1,19 @@
+// =============================================================================
+//  build.zig.zon - Package manifest for LingoFuse-zigAgent.
+// =============================================================================
+.{
+    .name = .z_agenthub,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.0",
+    .fingerprint = 0xd00c569f5e8d0473,
+
+    .dependencies = .{},
+
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "c",
+        "test",
+    },
+}
