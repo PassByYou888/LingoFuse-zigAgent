@@ -1,0 +1,5 @@
+temp/
+.zig-cache/
+zig-out/
+*.log
+docs/
