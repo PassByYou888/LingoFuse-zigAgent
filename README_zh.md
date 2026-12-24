@@ -1,11 +1,56 @@
 # LingoFuse-zigAgent
 
+[English](README.md) | 简体中文
+
 **Z-AgentHub** 统一 LingoFuse JSON 协议的官方 **Zig** 客户端。默认连接 `ipc:z_agenthub` / `ZAgentHub`，通过类型化 Zig 接口提供会话、聊天、工具、健康检查、能力清单与原始 API 调用。
 
 - 语言：Zig 0.17.0（已实测 0.17.0）
 - 传输：内置 LingoFuse Zig 绑定与 C/C++ 源码，走 IPC
 - 协议：Z-AgentHub 1.1.x（22 APIs / 21 tools）
 - 依赖：仅 Zig 标准库，无第三方包
+
+<!-- z-agenthub-language-fit-start -->
+
+## Zig：依赖更少、边界更硬的小型 Agent 边缘执行器
+
+边缘设备、小 CLI 和对延迟敏感的工具，通常放不下 Python 运行时或大型服务栈。Zig 能产出很小的交叉编译二进制，还能直接调 C 库，适合做 Agent 动作的最后一公里执行器。
+
+### Zig 客户端能实现什么
+
+- 写一个小型 Zig 工具或边缘助手，通过 LingoFuse 连接 Z-AgentHub，只暴露你选定的系统动作。
+- 依赖面控制在 Zig 标准库和内置绑定，同一工具可交叉编译到不同目标。
+- 规划与会话归 Hub，Zig 负责读取传感器、调用 C 库或执行受限命令等边界清楚的工作。
+
+### 夹在物理世界与 Agent 之间的小执行器
+
+```mermaid
+flowchart LR
+    Trigger["传感器或 CLI 触发"] --> Tool["Zig 工具可执行文件"]
+    Tool -->|"LingoFuse IPC"| Hub["Z-AgentHub 规划"]
+    Hub --> Decision["受限动作"]
+    Decision --> Tool
+    Tool --> System["C 库或设备 API"]
+    System --> Log["结果与本地日志"]
+    Log --> Hub
+```
+
+### Zig 目前额外的摩擦
+
+- 语言和标准库演进很快，旧版本示例可能带偏方向。
+- 手动内存管理、错误集和 allocator 传递是有意设计，但在快速原型里比较啰嗦。
+- 生态小，C 互操作文档参差不齐，集成选择需要更谨慎。
+
+### 边缘约束：常见开销与 Zig 路径
+
+| 边缘约束 | 常见开销 | Zig 客户端路径 |
+| --- | --- | --- |
+| 磁盘镜像小 | 运行时加服务栈 | 单一原生二进制 |
+| 交叉编译 | 逐目标配工具链 | Zig 按目标构建 |
+| 调用 C 库 | 先生成胶水层 | 直接 C 互操作 |
+
+模型和会话状态归 Z-AgentHub；本仓库提供 Zig 客户端、C/C++ 绑定和探针。Zig 让本地执行器保持小、明确、可移植。
+
+---
 
 ## 架构
 

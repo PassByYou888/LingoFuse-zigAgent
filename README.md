@@ -1,11 +1,56 @@
 # LingoFuse-zigAgent
 
+English | [简体中文](README_zh.md)
+
 Official **Zig** client for the unified **Z-AgentHub** LingoFuse JSON protocol. It connects to `ipc:z_agenthub` / `ZAgentHub` by default and exposes typed Zig APIs for sessions, chat, tools, health checks, capability manifests and raw API calls.
 
 - Language: Zig 0.17.0 (verified with 0.17.0)
 - Transport: vendored LingoFuse Zig binding plus C/C++ sources over IPC
 - Protocol: Z-AgentHub 1.1.x (22 APIs / 21 tools)
 - Dependency: Zig standard library only
+
+<!-- z-agenthub-language-fit-start -->
+
+## Zig: an Agent edge executor with fewer dependencies and hard boundaries
+
+Edge devices, tiny CLIs and latency-sensitive tools rarely have room for a Python runtime or a large service stack. Zig can produce a small cross-compiled binary and call C libraries directly, which makes it a practical last-mile executor for Agent actions.
+
+### What the Zig client enables
+
+- Build a small Zig tool or edge helper that connects to Z-AgentHub over LingoFuse and exposes only the system actions you choose.
+- Keep the dependency surface to the Zig standard library and vendored binding; cross-compile the same tool for different targets.
+- Let the Hub own planning and sessions while Zig handles constrained work such as reading a sensor, invoking a C library or running a bounded command.
+
+### A small executor between the physical world and the Agent
+
+```mermaid
+flowchart LR
+    Trigger["Sensor or CLI trigger"] --> Tool["Zig tool executable"]
+    Tool -->|"LingoFuse IPC"| Hub["Z-AgentHub plan"]
+    Hub --> Decision["Bounded action"]
+    Decision --> Tool
+    Tool --> System["C library or device API"]
+    System --> Log["Result and local log"]
+    Log --> Hub
+```
+
+### Where Zig adds friction today
+
+- The language and standard library move quickly, and examples from older releases can mislead.
+- Manual memory management, error sets and allocator plumbing are deliberate, but verbose in quick prototypes.
+- The ecosystem is small and C interop docs are uneven, so integration choices deserve extra care.
+
+### Edge constraint: typical overhead vs. Zig path
+
+| Edge constraint | Typical overhead | Zig client path |
+| --- | --- | --- |
+| Small disk image | Runtime and service stack | Single native binary |
+| Cross compilation | Per-target toolchain setup | Zig target build |
+| C library call | Generated glue layer | Direct C interop |
+
+Z-AgentHub handles models and session state; this repository provides the Zig client, C/C++ binding and probe. Zig keeps the local executor small, explicit and portable.
+
+---
 
 ## Architecture
 
