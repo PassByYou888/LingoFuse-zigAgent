@@ -1,6 +1,8 @@
 # LingoFuse-zigAgent
 
-[English](README.md) | 简体中文
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-zigAgent/issues)
+
+> 中文版：[readme_zh.md](readme_zh.md) | English version: [readme.md](readme.md)
 
 **Z-AgentHub** 统一 LingoFuse JSON 协议的官方 **Zig** 客户端。默认连接 `ipc:z_agenthub` / `ZAgentHub`，通过类型化 Zig 接口提供会话、聊天、工具、健康检查、能力清单与原始 API 调用。
 
